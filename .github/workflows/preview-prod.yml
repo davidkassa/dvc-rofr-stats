@@ -1,24 +1,34 @@
 name: Preview Prod
 
+# GitHub blocks pull_request_target by default on public repositories
+# (enforced from December 2026). Those runs ended in startup_failure, so this
+# workflow uses pull_request. It runs the PR's own code with the PR's own
+# workflow file.
+#
+# Secrets: a run triggered by Dependabot reads Dependabot secrets, not Actions
+# secrets. FIREBASE_SERVICE_ACCOUNT_PROD must exist under both
+# Settings > Secrets and variables > Actions and > Dependabot.
 on:
-  pull_request_target:
+  pull_request:
     branches:
       - main
 
-# https://ashishb.net/tech/common-pitfalls-of-github-actions/
+permissions:
+  contents: read
+
 jobs:
   build_and_preview_website:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write # preview channel check run
+      pull-requests: write # preview URL comment
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-        with:
-          # Check out the pull request HEAD
-          ref: ${{ github.event.pull_request.head.sha }}
       - name: Setup Node.js environment
         uses: actions/setup-node@v6
         with:
-          # Version Spec of the version to use.  Examples: 12.x, 10.15.1, >=10.15.0
           node-version: 22
           cache: "npm"
       - name: Build
@@ -28,6 +38,8 @@ jobs:
           npm run test:unit
           npm run build
       - name: Deploy
+        # Fork PRs get no secrets; they still build and test, but skip the preview deploy.
+        if: github.event.pull_request.head.repo.full_name == github.repository
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: "${{ secrets.GITHUB_TOKEN }}"
