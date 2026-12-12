@@ -8,6 +8,6 @@
     "secret": "wrangler secret put PROXY_SECRET"
   },
   "devDependencies": {
-    "wrangler": "^4.0.0"
+    "wrangler": "^4.171.0"
   }
 }
