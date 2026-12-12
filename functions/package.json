@@ -33,7 +33,7 @@
     "eslint-plugin-prefer-arrow": "^1.2.3",
     "eslint-plugin-unicorn": "^80.0.0",
     "firebase-functions-test": "^3.5.0",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "overrides": {
