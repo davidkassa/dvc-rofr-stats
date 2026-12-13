@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 26
           cache: "npm"
       - name: Update Browserslist database
         run: npx update-browserslist-db@latest
