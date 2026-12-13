@@ -55,6 +55,9 @@
     "npm": ">=5.7.1"
   },
   "overrides": {
-    "lodash.pick": "npm:lodash@^4.17.21"
+    "lodash.pick": "npm:lodash@^4.17.21",
+    "css-what": "^8.1.0",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.13"
   }
 }

@@ -39,7 +39,8 @@
   "overrides": {
     "firebase-functions-test": {
       "firebase-admin": "$firebase-admin"
-    }
+    },
+    "css-what": "^8.1.0"
   },
   "engines": {
     "node": "26"
