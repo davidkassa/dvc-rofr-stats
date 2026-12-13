@@ -19,7 +19,7 @@
     "@vueform/multiselect": "^2.6.11",
     "bulma": "^1.0.4",
     "echarts": "^6.1.0",
-    "firebase": "^12.19.0",
+    "firebase": "^13.4.0",
     "moment": "^2.31.0",
     "moving-average": "^1.0.1",
     "register-service-worker": "^1.7.2",
@@ -55,6 +55,9 @@
     "npm": ">=5.7.1"
   },
   "overrides": {
-    "lodash.pick": "npm:lodash@^4.17.21"
+    "lodash.pick": "npm:lodash@^4.17.21",
+    "css-what": "^8.1.0",
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.13"
   }
 }
