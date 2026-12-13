@@ -34,3 +34,13 @@ updates:
     default-days: 7
   open-pull-requests-limit: 10
   target-branch: develop
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: weekly
+    day: saturday
+    time: "04:00"
+    timezone: America/Chicago
+  cooldown:
+    default-days: 7
+  target-branch: develop
