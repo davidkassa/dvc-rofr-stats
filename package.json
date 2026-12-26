@@ -28,7 +28,7 @@
     "vue-gtag": "^3.7.1",
     "vue-json-csv": "^2.1.0",
     "vue-router": "^5.7.6",
-    "vuefire": "^3.2.3"
+    "vuefire": "^3.3.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.2",
